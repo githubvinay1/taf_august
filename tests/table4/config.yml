@@ -1,0 +1,28 @@
+source:
+  type: "database"
+  transformation : ["Y","sql"] # Y = means it will run the querry from transformation.sql
+  table: "customer_data"#if transformation : ["Y" so this line will not work
+  cred_lookup: "postgres"
+  exclude_cols: ["age"]
+
+target:
+  type: "database"
+  transformation : ["N","sql"]# here we provide "N" so it directly run table: "employees"
+  table: "customer_data"
+  cred_lookup: "postgres"
+  exclude_cols: ["age"]
+
+
+validations:
+  count_check:
+    key_columns: ["customer_id"]
+  duplicate_check:
+    key_columns: ["customer_id"]
+  null_check:
+    null_columns: ["customer_id","name", "email", "phone"]
+  uniqueness_check:
+    unique_columns: ["customer_id"]
+  data_compare_check:
+    key_column: ["customer_id"]
+    validate_columns: ["na"]
+    num_records: 100
