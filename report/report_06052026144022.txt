@@ -1,0 +1,5 @@
+count check: FAIL Details: Count is not matching between source and target. "
+                      Source count is 5 and target count is 3 and difference is 2
+ Records Only in Source: FAIL Details: Count: 4, Sample Failed Records: [{'customer_id': None}, {'customer_id': None}, {'customer_id': 103}, {'customer_id': 104}]
+ Records Only in Target: FAIL Details: Count: 2, Sample Failed Records: [{'customer_id': 108}, {'customer_id': 109}]
+ 
